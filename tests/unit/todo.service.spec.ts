@@ -41,12 +41,31 @@ describe("TodoService", () => {
   });
 
   describe("TodoService.stats()", () => {
+  let svc: TodoService;
+
+  beforeEach(() => {
+    svc = new TodoService();
+    svc.clear();
+  });
+
   it("devuelve totales correctos (total, completed, pending)", () => {
-    svc.create("Test todo");
+   
+    const td1 = svc.create("Abcd");
+    const td2 = svc.create("Bcde");
+    const td3 = svc.create("Cdef");
+
+    svc.toggle(td2.id);
+
     const stats = svc.stats();
-    
-    expect(stats).toEqual({ total: 1, completed: 0, pending: 1 });
+   
+    expect(stats).toEqual({
+      total: 3,
+      completed: 1,
+      pending: 2,
+    });
   });
 });
 
 });
+
+

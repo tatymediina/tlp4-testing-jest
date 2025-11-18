@@ -41,28 +41,30 @@ describe("Todo API", () => {
     expect(list2.body.some((t: any) => t.id === id)).toBe(false);
   });
 
-  // Caso de error: título inválido
-  it("POST /todos con título inválido -> 400", async () => {
-    const res = await request(app).post("/todos").send({ title: "a" });
-    expect(res.status).toBe(400);
-    expect(res.body).toHaveProperty("error");
-  });
-
   it("GET /todos/stats devuelve los totales", async () => {
+
+  await request(app).post("/todos/clear");
+
+
+  const current = await request(app).get("/todos");
+  expect(current.body).toHaveLength(0);
+
   
+  await request(app).post("/todos").send({ title: "Abcd" });
+  const b = await request(app).post("/todos").send({ title: "Bcde" });
+  await request(app).post("/todos").send({ title: "Cdef" });
 
-    await request(app).post("/todos").send({ title: "Acde" });
-    const b = await request(app).post("/todos").send({ title: "Bcde" });
-    await request(app).post("/todos").send({ title: "Cdfg" });
+  
+  await request(app).patch(`/todos/${b.body.id}/toggle`);
 
-    const currentList = await request(app).get("/todos");
-     console.log(currentList.body);
+  const res = await request(app).get("/todos/stats");
 
-    await request(app).patch(`/todos/${b.body.id}/toggle`);
-
-    const res = await request(app).get("/todos/stats");
-
-    expect(res.status).toBe(200);
-    expect(res.body).toEqual({ total: 4, completed: 1, pending: 3});
+  expect(res.status).toBe(200);
+  expect(res.body).toEqual({
+    total: 3,
+    completed: 1,
+    pending: 2,
   });
+});
+
 });

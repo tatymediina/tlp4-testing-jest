@@ -41,5 +41,10 @@ export function buildTodoRouter(service: TodoService): Router {
     res.json(service.stats());
   });
 
+  router.post("/clear", (_req, res) => {
+    service.clear();
+    res.status(204).send();
+  });
+
   return router;
 }
