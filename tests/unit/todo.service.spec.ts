@@ -41,10 +41,12 @@ describe("TodoService", () => {
   });
 
   describe("TodoService.stats()", () => {
-    it("devuelve totales correctos (total, completed, pending)", () => {
-      const stats = svc.stats();
-      // assert
-      expect(stats).toEqual({ total: 1, completed: 0, pending: 1});
-    });
+  it("devuelve totales correctos (total, completed, pending)", () => {
+    svc.create("Test todo");
+    const stats = svc.stats();
+    
+    expect(stats).toEqual({ total: 1, completed: 0, pending: 1 });
   });
+});
+
 });

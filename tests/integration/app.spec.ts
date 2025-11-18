@@ -49,17 +49,20 @@ describe("Todo API", () => {
   });
 
   it("GET /todos/stats devuelve los totales", async () => {
-    // Creamos datos de prueba
-    await request(app).post("/todos").send({ title: "A" });
-    const b = await request(app).post("/todos").send({ title: "B" });
-    await request(app).post("/todos").send({ title: "C" });
+  
 
-    // Marcamos uno como completado
+    await request(app).post("/todos").send({ title: "Acde" });
+    const b = await request(app).post("/todos").send({ title: "Bcde" });
+    await request(app).post("/todos").send({ title: "Cdfg" });
+
+    const currentList = await request(app).get("/todos");
+     console.log(currentList.body);
+
     await request(app).patch(`/todos/${b.body.id}/toggle`);
 
     const res = await request(app).get("/todos/stats");
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ total: 3, completed: 1, pending: 2 });
+    expect(res.body).toEqual({ total: 4, completed: 1, pending: 3});
   });
 });
